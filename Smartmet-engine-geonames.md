@@ -3,11 +3,13 @@
 Smartmet engine geonames (geoengine) provides location services for other services. It resolves the location information for coordinates and vice versa.
 
 The architecture of the Smartmet Server is given in the figure below.
+
+
 ![](images/smartmet_server_schematic_dia.png)
 
 Geoengine provides shared access to the location database in the
 Smartmet server. The location database is a PostGIS database and it is
-based on <a href="http://www.geonames.org/">the Geonames/a>, a
+based on <a href="http://www.geonames.org/"> the Geonames /a>, a
 geographical database that covers all countries and contains over
 eleven million placenames that are available for download free of
 charge. The location database in the Smartmet server is synced from
@@ -28,7 +30,7 @@ landcoverdir = "/smartmet/share/gis/rasters/globcover";
 Do NOT use the full name, use the alias only
 because different networks use different full host names but the same alias.
 
-
+<pre><code>
 database:
 {
         host     = "localhost";
@@ -44,15 +46,21 @@ database:
 
 };
 
+</code></pre>
 
+* Cache Maximum size
+<pre><code>
 cache:
+
 {
-        // Cache maximum size
-        max_size        = 10000000;
+       max_size        = 10000000;
 };
 
+</code></pre>
 
 *  Priorities
+<pre><code>
+
 priorities:
 {
    // Divide population to get score
@@ -78,8 +86,11 @@ priorities:
       IN = 1200000;     // India
       CN = 1300000;     // China
    };
+</code></pre>
 
  *  Feature priorities
+<pre><code>
+
  {
         default = "default_features";
         FI      = "FI_features";
@@ -102,8 +113,12 @@ priorities:
         POST    = 10;
         default = 0;
    };
+</code></pre>
 
-*  FI_features:
+* Country specific features
+<pre><code>
+FI_features:
+
    {
         PPLC    = 35;
         SKI     = 28;
@@ -121,9 +136,11 @@ priorities:
         ADMD    = 1;
         default = 0;
    };
+</code></pre>
 
 
   *  Areas
+<pre><code>
 
    areas:
    {
@@ -135,8 +152,10 @@ priorities:
         Oulu     = 1;
         default  = 0;
    };
+</code></pre>
 
   * Countries
+<pre><code>
 
    countries:
    {
@@ -149,4 +168,4 @@ priorities:
         default = 0;
    };
 
-};
+</code></pre>
