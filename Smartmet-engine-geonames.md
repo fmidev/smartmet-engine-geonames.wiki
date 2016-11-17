@@ -84,7 +84,7 @@ priorities: // Divide population to get score
    };
 </code></pre>
 
- *  Feature priorities
+* Feature priorities
 <pre><code>
  {
         default = "default_features";
@@ -131,10 +131,8 @@ FI_features:
    };
 </code></pre>
 
-
-  *  Areas
+* Areas
 <pre><code>
-
    areas:
    {
         Helsinki = 2;
@@ -147,7 +145,7 @@ FI_features:
    };
 </code></pre>
 
-  * Countries
+ * Countries
 <pre><code>
    countries:
    {
