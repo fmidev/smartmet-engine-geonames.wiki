@@ -9,7 +9,7 @@ The architecture of the Smartmet Server is given in the figure below.
 
 Geoengine provides shared access to the location database in the
 Smartmet server. The location database is a PostGIS database and it is
-based on <a href="http://www.geonames.org"> the Geonames /a>, a
+based on <a href="http://www.geonames.org">the Geonames/a>, a
 geographical database that covers all countries and contains over
 eleven million placenames that are available for download free of
 charge. The location database in the Smartmet server is synced from
