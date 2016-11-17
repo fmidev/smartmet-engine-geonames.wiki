@@ -51,7 +51,6 @@ database:
 * Cache Maximum size
 <pre><code>
 cache:
-
 {
        max_size        = 10000000;
 };
@@ -60,11 +59,8 @@ cache:
 
 *  Priorities
 <pre><code>
-
-priorities:
+priorities: // Divide population to get score
 {
-   // Divide population to get score
-
    populations:
    {
       FI = 2000;        // Finland
@@ -90,12 +86,10 @@ priorities:
 
  *  Feature priorities
 <pre><code>
-
  {
         default = "default_features";
         FI      = "FI_features";
    };
-
    default_features:
    {
         PPLC    = 35;
@@ -118,7 +112,6 @@ priorities:
 * Country specific features
 <pre><code>
 FI_features:
-
    {
         PPLC    = 35;
         SKI     = 28;
@@ -130,7 +123,7 @@ FI_features:
         PPLX    = 19;
         ISL     = 12;
         POST    = 10;
-       ADM1    = 0;    # Åland municipalities
+        ADM1    = 0;    # Åland municipalities
         ADM2    = 0;    # Obsolete category in Finland (only Åland is ADM2)
         ADM3    = 2;    # Finland municipalities
         ADMD    = 1;
@@ -156,7 +149,6 @@ FI_features:
 
   * Countries
 <pre><code>
-
    countries:
    {
         FI = 15;
@@ -167,5 +159,4 @@ FI_features:
         EE = 9;
         default = 0;
    };
-
 </code></pre>
