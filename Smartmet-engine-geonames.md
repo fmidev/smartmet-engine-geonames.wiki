@@ -22,11 +22,14 @@ several parameters that are needed for specifying the location
 services. These parameter include the following:
 
 * Station names
+
 This configuration states whether  the station names should be splittable into words or not. For example,
 <pre><code>
 remove_underscores = true;
 </code></pre>
+
 * Locale
+
 Locale defines the user's  region and the format for the specification of language.  <a href="https://gcc.gnu.org/onlinedocs/libstdc++/manual/localization.html">This link</a> gives the GNU document on locale for C and C++. In the configuration file, we can specify for example the locale for  Finnish language and Finland region  as 
 <pre><code>
 locale = "fi_FI.UTF-8";
@@ -34,13 +37,19 @@ locale = "fi_FI.UTF-8";
 Using  en_US would mean the characters Ä and A would be considered equivalent. The language used affects the autocomplete feature.
 
 * maxdemresolution for the data
-maxdemresolution = 0; 
+
+<pre><code>
+maxdemresolution = 0;
+</code></code> 
 The setting of 0 meters allow highest possible resolution.  Do not use too high resolution data to avoid page faults
 
 * LandCover data directory
+<pre><code>
 landcoverdir = "directory_name";
+</code></code> 
 
-* Database settings. 
+* Database settings
+ 
 Do NOT use the full name, use the alias only
 because different networks use different full host names but the same alias.
 
@@ -66,6 +75,8 @@ cache:
 </code></pre>
 
 * Priorities
+
+
 Priorities specify the priorities of countries, priorities of areas within a country, priorities of features and priorities of country specific features.
 
 
