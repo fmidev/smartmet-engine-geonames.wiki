@@ -22,8 +22,9 @@ The configuration file consists of the configuration of several parameters that 
 This configuration states whether  the station names should be splittable into words or not. For example,
 remove_underscores = true;
 
-*Locale
-<href="https://gcc.gnu.org/onlinedocs/libstdc++/manual/localization.html">Locale</a> defines the user's  region and the format for the specification of language.  For example,
+* Locale
+Locale defines the user's  region and the format for the specification of language.  <a href="https://gcc.gnu.org/onlinedocs/libstdc++/manual/localization.html">This link</a> gives the GNU document on locale for C and C++. In the configuration file, we can specify for example the locale for  Finnish language and Finland region  as 
+
 locale = "fi_FI.UTF-8";
 
 Using  en_US would mean the characters Ä and A would be considered equivalent. The language used affects the autocomplete feature.
@@ -60,7 +61,7 @@ cache:
 
 </code></pre>
 
-*  Priorities
+* Priorities
 Priorities specify the priorities of countries, priorities of areas within a country, priorities of features and priorities of country specific features.
 
 
