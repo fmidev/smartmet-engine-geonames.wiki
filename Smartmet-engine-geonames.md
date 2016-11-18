@@ -1,3 +1,9 @@
+Table of Contents
+=================
+
+  * [Introduction](#introduction)
+  * [Configuration](#configuration)
+
 #Introduction
 
 Smartmet engine geonames (geoengine) provides location services for other services. It resolves the location information for coordinates and vice versa.
@@ -40,13 +46,13 @@ Using  en_US would mean the characters Ä and A would be considered equivalent. 
 
 <pre><code>
 maxdemresolution = 0;
-</code></code> 
+</code></pre> 
 The setting of 0 meters allow highest possible resolution.  Do not use too high resolution data to avoid page faults
 
 * LandCover data directory
 <pre><code>
 landcoverdir = "directory_name";
-</code></code> 
+</code></pre> 
 
 * Database settings
  
