@@ -36,7 +36,7 @@ remove_underscores = true;
 
 * Locale
 
-Locale defines the user's  region and the format for the specification of language.  <a href="https://gcc.gnu.org/onlinedocs/libstdc++/manual/localization.html">This link</a> gives the GNU document on locale for C and C++. In the configuration file, we can specify for example the locale for  Finnish language and Finland region  as 
+Locale defines the user's  format for the specification of language.  <a href="https://gcc.gnu.org/onlinedocs/libstdc++/manual/localization.html">This link</a> gives the GNU document on locale for C and C++. In the configuration file, we can specify for example the locale for  Finnish language   as 
 <pre><code>
 locale = "fi_FI.UTF-8";
 </code></pre>
@@ -86,3 +86,67 @@ cache:
 Priorities specify the priorities of countries, priorities of areas within a country, priorities of features and priorities of country specific features.
 
 
+Use some criteria to prioritize the countries. The priority index along with the country code from the  <a href="https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2">ISO 3166-1 alpha-2 codes</a> is given in the configuration file.
+ 
+<pre><code>
+priorities: 
+{
+      FI = priority index;        // Finland
+      EE = priority index;       // Estonia
+      SE = priority index;       // Sweden
+      ...
+      default = 100000;
+   };
+</code></pre>
+
+* Feature priorities
+Feature priority for a particular region or country
+<pre><code>
+ {
+        default = "default_features";
+        FI      = "FI_features"; // specific features for Finland
+   };
+   default_features:
+   {
+	PPLC    = priority index;  // populated place
+        SKI     = priority index;  // skiing place
+	...
+
+   };
+</code></pre>
+
+* Country specific features
+<pre><code>
+FI_features:
+   {
+	PPLC    = priority index;  // populated place
+        SKI     = priority index;  // skiing place
+	...
+    };
+</code></pre>
+
+* Areas
+Priorities of areas within a country 
+<pre><code>
+   areas:
+   {
+        Area1 = 2;
+        Area2    = 1;
+	...
+
+        default  = 0;
+   };
+</code></pre>
+
+* Countries
+<pre><code>
+   countries:
+   {
+        FI = priority index;
+        SE = priority index;
+        NO = priority index;
+        ...
+
+	default = 0;
+   };
+</code></pre>
