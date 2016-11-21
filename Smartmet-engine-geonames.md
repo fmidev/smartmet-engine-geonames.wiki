@@ -100,6 +100,7 @@ priorities:
 </code></pre>
 
 * Feature priorities
+
 Feature priority for a particular region or country
 <pre><code>
  {
@@ -116,6 +117,7 @@ Feature priority for a particular region or country
 </code></pre>
 
 * Country specific features
+
 <pre><code>
 FI_features:
    {
@@ -126,6 +128,7 @@ FI_features:
 </code></pre>
 
 * Areas
+
 Priorities of areas within a country 
 <pre><code>
    areas:
@@ -139,6 +142,7 @@ Priorities of areas within a country
 </code></pre>
 
 * Countries
+
 <pre><code>
    countries:
    {
