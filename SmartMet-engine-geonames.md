@@ -6,15 +6,15 @@ Table of Contents
 
 #Introduction
 
-Smartmet engine geonames (geoengine) provides location services for other services. It resolves the location information for coordinates and vice versa.
+SmartMet engine geonames (geoengine) provides location services for other services. It resolves the location information for coordinates and vice versa.
 
-The architecture of the Smartmet Server is given in the figure below.
+The architecture of the SmartMet Server is given in the figure below.
 
 
 ![](images/smartmet_server_schematic_dia.png)
 
 Geoengine provides shared access to the location database in the
-Smartmet server. The location database is a PostGIS database and it is
+SmartMet server. The location database is a PostGIS database and it is
 based on <a href="http://www.geonames.org">the Geonames</a>, a
 geographical database that covers all countries and contains over
 eleven million placenames that are available for download free of
