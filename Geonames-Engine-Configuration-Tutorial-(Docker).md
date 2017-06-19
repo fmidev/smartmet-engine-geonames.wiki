@@ -20,52 +20,7 @@ $ less geonames.conf
 
 You will see something like this:
 
-```
-# This is mostly for debugging
-
-verbose = false;
-
-# Fix roadstation names to be splittable into words
-
-remove_underscores = true;
-
-# This affects autocomplete. For example using en_US would mean
-# Ä and A would be considered equivalent.
-
-locale = "fi_FI.UTF-8";
-
-# DEM data. If this is omitted, the dem value will always be NaN
-#demdir = "/smartmet/share/gis/rasters/viewfinder";
-
-# Do not use too high resolution data to avoid page faults
-# 0 meters = allow highest possible resolution
-# 50 meters disables Scandinavian 30 m data.
-# 100 disables global 90 meter data.
-
-maxdemresolution = 0;
-
-# LandCover data
-#landcoverdir = "/smartmet/share/gis/rasters/globcover";
-
-# Database settings. Do NOT use the full name, use the alias only
-# because different networks use different full host names but
-# the same alias.
-
-database:
-{
-        disable  = false;
-        host     = "localhost";
-        user     = "fminames_user";
-        database = "fminames";
-        pass     = "gamer";
-
-        # For quick memory leak tests with valgrind:
-        where:
-        {
-        #       geonames = "keyword='synop_fi'";
-        }
-etc...
-```
+![](https://github.com/fmidev/smartmet-plugin-wms/wiki/images/GeoNames.PNG)
 
 2. Use Nano or some other editor to enable/disable configuration attributes or to change their values if needed.
 
@@ -232,3 +187,11 @@ etc...
 
 };
 ```
+
+3. You can test the Geonames engine (geoengine) by the timeseries plugin with query below that can be used to fetch the temperature forecasted for the city of Turku:
+
+```
+http://hostname:8080/timeseries?format=debug&place=Turku&param=name,time,temperature
+```
+
+**Note:** Replace hostname with your host machine name, by localhost or by host-ip. This depends on where you have the container you are using.
