@@ -57,7 +57,7 @@ The Viewfinder offers data in 1 and 3 arc-second pieces. At FMI also 9 arc-secon
 
 ### maxdemresolution
 This attribute is used to set the precision limit in kilometers. No more accurate DEM data than the limit value is used. 
-1 arc-second is about 30 meters, 3 arc-seconds is about 90 meters and 9 arc-seconds is about 270 meters. The 3 arc-second data takes about 90 gigabytes of memory, 9 arc-data data 3 * 3, which is nine times less than that. 1 arc-second data covers only Scandinavia and the Alps, so it takes less than 10 gigabytes of memory. Restricting the resolution may help to avoid page faults if the server does not have much memory. 
+1 arc-second is about 30 meters, 3 arc-seconds is about 90 meters and 9 arc-seconds is about 270 meters. The 1 arc-second data covers only Scandinavia and the Alps, so it takes less than 10 gigabytes of memory. The 3 arc-second data takes about 90 gigabytes of memory. Restricting the resolution may help to avoid page faults if the server does not have much memory.  
 
 * 0 meters allows the highest possible resolution.
 * 50 meters disables Scandinavian 30 m data.
@@ -73,12 +73,12 @@ This attribute is used to define directory where global land use data has been s
 #landcoverdir = "/smartmet/share/gis/rasters/globcover";
 ```
 
-In practice the data is assumed to be GlobCover data:
+In practice the data is assumed to be GlobCover data. For more details about that you can review:
 ```
 http://due.esrin.esa.int/page_globcover.php
 ```
 
-If attributes demdir and/or landcoverdir are not set, landscape corrections can not be made for temperature forecasts. In normal conditions, the temperature falls as it goes higher.
+**Note:** If attributes demdir and/or landcoverdir are not set, landscape corrections can not be made for temperature forecasts. In normal conditions, the temperature falls as it goes higher.
 
 ### database
 This attribute is used to define database settings. **Do NOT** use the full name. Use the alias only because different networks use different full host names but the same aliases.
@@ -108,14 +108,20 @@ cache:
 ```
 
 ### priorities
-This attribute is used to specify priorities of:
+This attribute is used to define how each place name is scored for the autocomplete plugin when using serach location. The higher the score, the higher the name will be raised when the first letters of the name are written to the autocomplete. Priorities are defined for:
+
 * populations 
-* features / default_features (feature priority for a particular region or country)
-* FI_features (country specific features) 
-* areas within a country (priorities of areas within a country)
+* features 
+  - default_features (default feature priorities for particular regions)
+  - FI_features (feature priorities for a specific country) 
+* areas (priorities of areas within a country)
 * countries (the country code from the [ISO 3166-1 aplha-2 codes](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2) along with the priority index)
+
+**priorities / populations**
+
+Defines the divisor of the population of the place to get scoring based on population.
+The default value at FMI is 100,000, but it does not work well for some of the most populous countries. For example smaller Chinese million cities get too high a score. Instead a greater weight has been given to Scandinavia at FMI.
 ```
-priorities:
 {
    # Divide population to get score
 
@@ -127,13 +133,22 @@ priorities:
 etc...
    };
 ```
+**Priorities / features**
 
+Features are used to define how the place name type is prioritized in each country. The list of types can be found at:
+```
+http://www.geonames.org/export/codes.html
+```
+Capitals, ski resorts, capitals of counties, etc. are emphasized under default_features and FI_features. It might be good to emphasize places like airports and ports too. Finland has its own setups because Åland is an autonomous region and has its own codes for place names.
 ```
    features:
    {
         default = "default_features";
         FI      = "FI_features";
    };
+```
+**Priorities / default_features**
+```
    default_features:
    {
         PPLC    = 35;    // populated place
@@ -152,7 +167,7 @@ etc...
         default = 0;
    };
 ```
-
+**Priorities / FI_features**
 ```
    FI_features:
    {
@@ -173,7 +188,9 @@ etc...
         default = 0;
    };
 ```
+**Priorities / areas**
 
+This attribute is used to prioritize certain areas more than the others. The area here refers to the name of the area that is assigned to the place name in autocomplete. The area can be for example Kallio (district in Helsinki) or Berlin (town in Germany). Extra points are given to districts of the biggest cities, because they often have more inhabitants than the smallest municipalities.
 ```
    areas:
    {
@@ -186,7 +203,9 @@ etc...
         default  = 0;
    };
 ```
+**Priorities / countries**
 
+This attribute can be used to prioritize certain countries more than the other countries. Nordic countries and Estonia have been emphasized in the example below.
 ```
    countries:
    {
